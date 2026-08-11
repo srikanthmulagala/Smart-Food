@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Supplier Query Module</title>
+
+    <link rel="stylesheet" href="project.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Smart FoodSafe</h1>
+        <p>Supplier Query Management</p>
+    </header>
+
+    <main>
+
+        <!-- Supplier List -->
+        <section id="supplierPage">
+            <h2>Suppliers</h2>
+            <p>View suppliers and their query status.</p>
+
+            <div class="supplier-card">
+                <div>
+                    <h3>Green Valley Foods</h3>
+                    <p>Category: Dairy</p>
+                </div>
+
+                <span class="status pending">Pending</span>
+
+                <button onclick="openQueryForm()">
+                    Raise Query
+                </button>
+            </div>
+
+            <div class="supplier-card">
+                <div>
+                    <h3>FreshMart Ingredients</h3>
+                    <p>Category: Fruits & Vegetables</p>
+                </div>
+
+                <span class="status resolved">Resolved</span>
+
+                <button onclick="viewStatus()">
+                    View Status
+                </button>
+            </div>
+        </section>
+
+
+        <!-- Raise Query -->
+        <section id="queryPage" class="hidden">
+
+            <button onclick="showSuppliers()">← Back</button>
+
+            <h2>Raise New Query</h2>
+
+            <form onsubmit="submitQuery(event)">
+
+                <label>Supplier</label>
+
+                <select>
+                    <option>Green Valley Foods</option>
+                    <option>FreshMart Ingredients</option>
+                </select>
+
+
+                <label>Query Category</label>
+
+                <select>
+                    <option>Allergen Information</option>
+                    <option>Certificate Expiry</option>
+                    <option>Ingredient Safety</option>
+                    <option>Food Safety</option>
+                </select>
+
+
+                <label>Subject</label>
+
+                <input
+                    type="text"
+                    placeholder="Enter query subject"
+                    required
+                >
+
+
+                <label>Query Details</label>
+
+                <textarea
+                    placeholder="Describe your question..."
+                    required>
+                </textarea>
+
+
+                <label>Attach Document</label>
+
+                <input type="file">
+
+
+                <button type="submit">
+                    Submit Query
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- Query Status -->
+        <section id="statusPage" class="hidden">
+
+            <button onclick="showSuppliers()">← Back</button>
+
+            <h2>Query Status</h2>
+
+            <div class="status-header">
+                <h3>Green Valley Foods</h3>
+                <span class="status progress">In Progress</span>
+            </div>
+
+            <p>
+                Query: Milk Allergen Declaration
+            </p>
+
+
+            <div class="timeline">
+
+                <div class="timeline-item completed">
+                    <h3>Query Raised</h3>
+                    <p>12 May 2024</p>
+                </div>
+
+                <div class="timeline-item completed">
+                    <h3>Supplier Acknowledged</h3>
+                    <p>13 May 2024</p>
+                </div>
+
+                <div class="timeline-item active">
+                    <h3>Supplier Response</h3>
+                    <p>14 May 2024</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>○ QA Review</h3>
+                    <p>Pending</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
